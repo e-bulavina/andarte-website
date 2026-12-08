@@ -561,3 +561,15 @@ blockquote.excerpt{ background: transparent; border-left: 1px solid var(--ink); 
   font-family: var(--serif); font-style: italic; font-weight: 400;
   font-size: clamp(1.3rem, 1.8vw, 1.55rem); line-height: 1.5; letter-spacing: .005em; color: var(--ink);
 }
+
+/* contact form extras */
+.form-row label .optional{ font-weight: 400; color: var(--ink-soft); }
+.form-note{ font-size: .86rem; color: var(--ink-soft); margin: 1rem 0 0; }
+#upit{ scroll-margin-top: calc(var(--header-h) + 24px); }
+.thanks{ display:flex; flex-wrap:wrap; gap: 14px; }
+
+/* contact form extras */
+.form-row label .optional{ font-weight: 400; color: var(--ink-soft); }
+.form-note{ font-size: .86rem; color: var(--ink-soft); margin: 1rem 0 0; }
+#upit{ scroll-margin-top: calc(var(--header-h) + 24px); }
+.thanks{ display:flex; flex-wrap:wrap; gap: 14px; }

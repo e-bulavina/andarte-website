@@ -1,13 +1,9 @@
 (function () {
   "use strict";
 
-  const CONTACT_EMAIL = "andarte.glass@gmail.com";
   const IMG_BASE = "images/";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function mailto(subject, body) {
-    return "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-  }
 
   /* ---------- mobile nav ---------- */
   const hamburger = document.querySelector(".hamburger");
@@ -140,20 +136,24 @@
     restart();
   });
 
-  /* ---------- contact form -> mailto ---------- */
-  const contactForm = document.querySelector("#contact-form");
+  /* ---------- contact form: fill in from the button that led here ---------- */
+  const contactForm = document.querySelector("#upit");
   if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const data = new FormData(contactForm);
-      const name = (data.get("name") || "").toString().trim();
-      const email = (data.get("email") || "").toString().trim();
-      const topic = (data.get("topic") || "").toString().trim();
-      const message = (data.get("message") || "").toString().trim();
-      const subject = (topic ? topic + " — " : "") + "Upit s web stranice" + (name ? " (" + name + ")" : "");
-      const body = "Ime: " + name + "\nEmail: " + email + "\n\n" + message;
-      window.location.href = mailto(subject, body);
-    });
+    const q = new URLSearchParams(window.location.search);
+    const set = (name, value) => { const el = contactForm.elements[name]; if (el && value) el.value = value; };
+    const tema = q.get("tema");
+    if (tema && contactForm.elements.tema) {
+      const opt = Array.from(contactForm.elements.tema.options).find((o) => o.value === tema || o.text === tema);
+      if (opt) contactForm.elements.tema.value = opt.value;
+    }
+    set("predmet", q.get("predmet"));
+    const poruka = q.get("poruka");
+    if (poruka) set("poruka", "Pozdrav Morena,\n\n" + poruka + "\n\nHvala!");
+    if (q.has("tema") || q.has("predmet")) {
+      // put the cursor in the first empty field
+      const first = ["ime", "email"].map((n) => contactForm.elements[n]).find((el) => el && !el.value);
+      if (first) setTimeout(() => first.focus({ preventScroll: true }), 300);
+    }
   }
 
   /* ---------- footer year ---------- */
